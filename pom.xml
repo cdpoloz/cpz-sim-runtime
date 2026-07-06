@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>com.cpz.sim</groupId>
+    <artifactId>cpz-sim-runtime</artifactId>
+    <version>0.1.0-alpha.1</version>
+
+    <properties>
+        <maven.compiler.release>26</maven.compiler.release>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <junit.version>5.12.2</junit.version>
+        <cpz-utils.version>0.2.3</cpz-utils.version>
+        <cpz-sim-foundation.version>0.1.0-alpha.1</cpz-sim-foundation.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>io.github.cdpoloz</groupId>
+            <artifactId>cpz-utils</artifactId>
+            <version>${cpz-utils.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.cpz.sim.foundation</groupId>
+            <artifactId>cpz-sim-foundation</artifactId>
+            <version>${cpz-sim-foundation.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>${junit.version}</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.3</version>
+            </plugin>
+        </plugins>
+    </build>
+
+</project>
