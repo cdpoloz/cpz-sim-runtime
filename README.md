@@ -5,7 +5,7 @@
 ![License](https://img.shields.io/badge/license-Apache--2.0-lightgrey)
 [![GitHub](https://img.shields.io/badge/GitHub-cdpoloz-181717?logo=github)](https://github.com/cdpoloz)
 
-`cpz-sim-runtime` is the interactive execution layer for the CPZ simulation ecosystem.
+`cpz-sim-runtime` is the real-time playback layer for the CPZ simulation ecosystem.
 
 It is designed to coordinate real-time playback for simulation backends such as:
 
@@ -14,7 +14,7 @@ It is designed to coordinate real-time playback for simulation backends such as:
 
 The runtime is intentionally domain-agnostic. It does not know what a datacenter or SC2 economy is. Its only responsibility is to control how a simulation engine advances over real time.
 
-This library is intended to be published to Maven Central once the initial API stabilizes.
+This library is being prepared for a future Maven Central alpha publication, but it is not published yet.
 
 ---
 
@@ -68,10 +68,10 @@ flowchart TD
     Runtime["cpz-sim-runtime<br/>SimulationRuntime<br/>RuntimeOptions<br/>RuntimeState<br/>RuntimeTickListener"]
 
     Datacenter["cpz-sim-datacenter<br/>Datacenter<br/>Systems<br/>Snapshots"]
-    Sc2["cpz-sim-sc2<br/>Future domain backend"]
+    Sc2["cpz-sim-sc2<br/>SC2 backend"]
 
     DatacenterUI["sim-datacenter-ui<br/>Processing UI"]
-    Sc2UI["sim-sc2-ui<br/>Future UI"]
+    Sc2UI["sim-sc2-ui<br/>SC2 UI"]
 
     Utils --> Runtime
     Foundation --> Runtime
@@ -114,7 +114,7 @@ If the UI imports foundation classes directly, declare `cpz-sim-foundation` expl
 
 ```xml
 <dependency>
-    <groupId>com.cpz.sim</groupId>
+    <groupId>com.cpz.sim.foundation</groupId>
     <artifactId>cpz-sim-foundation</artifactId>
     <version>0.1.0-alpha.1</version>
 </dependency>
@@ -204,9 +204,9 @@ To avoid long catch-up freezes, the runtime should also limit how many simulatio
 
 ---
 
-## Preliminary API
+## Public API
 
-The first version of `cpz-sim-runtime` is expected to expose a small API.
+The current runtime exposes a small public API.
 
 Package:
 
@@ -214,7 +214,7 @@ Package:
 package com.cpz.sim.runtime;
 ```
 
-Expected classes:
+Public types:
 
 ```text
 SimulationRuntime
@@ -233,7 +233,7 @@ public enum RuntimeState {
 }
 ```
 
-Suggested semantics:
+Runtime semantics:
 
 ```text
 RUNNING
@@ -286,7 +286,7 @@ Tick listeners allow domain-specific UI code to capture snapshots, update charts
 
 ### SimulationRuntime
 
-Expected methods:
+Public methods:
 
 ```java
 public final class SimulationRuntime {
@@ -473,7 +473,7 @@ A typical flow is:
 Load or build datacenter configuration
 → create SimulationClock
 → create SimulationEngine
-→ register datacenter systems in causal order
+→ register datacenter systems
 → create EnergyConsumptionSnapshotProvider
 → create SimulationRuntime
 → attach RuntimeTickListener
@@ -481,24 +481,7 @@ Load or build datacenter configuration
 → render latest snapshot
 ```
 
-Current recommended datacenter system order:
-
-```text
-WorkloadSystem
-→ PowerConsumptionSystem
-→ TemperatureSystem
-→ EnergyConsumptionSystem
-→ Snapshot providers/listeners
-```
-
-`TemperatureSystem` is planned as the next natural milestone. Until it exists, the current order may be:
-
-```text
-WorkloadSystem
-→ PowerConsumptionSystem
-→ EnergyConsumptionSystem
-→ Snapshot providers/listeners
-```
+The registration order of domain systems remains the responsibility of the domain backend, not of `cpz-sim-runtime`.
 
 ---
 

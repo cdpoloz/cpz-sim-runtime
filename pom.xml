@@ -7,10 +7,39 @@
     <groupId>com.cpz.sim</groupId>
     <artifactId>cpz-sim-runtime</artifactId>
     <version>0.1.0-alpha.1</version>
+    <packaging>jar</packaging>
+
+    <name>cpz-sim-runtime</name>
+    <description>Single-threaded, domain-agnostic real-time playback controller for CPZ simulation engines.</description>
+    <url>https://github.com/cdpoloz/cpz-sim-runtime</url>
+
+    <licenses>
+        <license>
+            <name>Apache License, Version 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <distribution>repo</distribution>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>cdpoloz</id>
+            <name>Carlos Polo Zamora</name>
+            <url>https://github.com/cdpoloz</url>
+        </developer>
+    </developers>
+
+    <scm>
+        <connection>scm:git:https://github.com/cdpoloz/cpz-sim-runtime.git</connection>
+        <developerConnection>scm:git:https://github.com/cdpoloz/cpz-sim-runtime.git</developerConnection>
+        <url>https://github.com/cdpoloz/cpz-sim-runtime</url>
+        <tag>HEAD</tag>
+    </scm>
 
     <properties>
         <maven.compiler.release>26</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.javadoc.release>${maven.compiler.release}</maven.javadoc.release>
         <junit.version>5.12.2</junit.version>
         <cpz-utils.version>0.2.3</cpz-utils.version>
         <cpz-sim-foundation.version>0.1.0-alpha.1</cpz-sim-foundation.version>
@@ -43,6 +72,35 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-surefire-plugin</artifactId>
                 <version>3.5.3</version>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.3.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals>
+                            <goal>jar-no-fork</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.8.0</version>
+                <configuration>
+                    <release>${maven.javadoc.release}</release>
+                </configuration>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals>
+                            <goal>jar</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
