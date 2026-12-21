@@ -16,7 +16,7 @@
     <licenses>
         <license>
             <name>Apache License, Version 2.0</name>
-            <url>https://www.apache.org/licenses/LICENSE-2.0.txt</url>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
             <distribution>repo</distribution>
         </license>
     </licenses>
@@ -31,7 +31,7 @@
 
     <scm>
         <connection>scm:git:https://github.com/cdpoloz/cpz-sim-runtime.git</connection>
-        <developerConnection>scm:git:https://github.com/cdpoloz/cpz-sim-runtime.git</developerConnection>
+        <developerConnection>scm:git:ssh://git@github.com/cdpoloz/cpz-sim-runtime.git</developerConnection>
         <url>https://github.com/cdpoloz/cpz-sim-runtime</url>
         <tag>HEAD</tag>
     </scm>
@@ -67,6 +67,21 @@
     </dependencies>
 
     <build>
+        <resources>
+            <resource>
+                <directory>src/main/resources</directory>
+            </resource>
+            <resource>
+                <directory>${project.basedir}</directory>
+                <targetPath>META-INF</targetPath>
+                <filtering>false</filtering>
+                <includes>
+                    <include>LICENSE</include>
+                    <include>NOTICE</include>
+                </includes>
+            </resource>
+        </resources>
+
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
