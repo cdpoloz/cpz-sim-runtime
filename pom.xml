@@ -4,9 +4,9 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.cpz.sim.runtime</groupId>
+    <groupId>io.github.cdpoloz</groupId>
     <artifactId>cpz-sim-runtime</artifactId>
-    <version>0.1.0-alpha.1</version>
+    <version>0.1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
 
     <name>cpz-sim-runtime</name>
@@ -41,8 +41,8 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.javadoc.release>${maven.compiler.release}</maven.javadoc.release>
         <junit.version>5.12.2</junit.version>
-        <cpz-utils.version>0.2.4</cpz-utils.version>
-        <cpz-sim-foundation.version>0.1.0-alpha.1</cpz-sim-foundation.version>
+        <cpz-utils.version>0.2.5</cpz-utils.version>
+        <cpz-sim-foundation.version>0.1.0-SNAPSHOT</cpz-sim-foundation.version>
     </properties>
 
     <dependencies>
@@ -53,7 +53,7 @@
         </dependency>
 
         <dependency>
-            <groupId>com.cpz.sim.foundation</groupId>
+            <groupId>io.github.cdpoloz</groupId>
             <artifactId>cpz-sim-foundation</artifactId>
             <version>${cpz-sim-foundation.version}</version>
         </dependency>
