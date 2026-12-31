@@ -92,11 +92,15 @@ flowchart TD
 
 When published to Maven Central, UI projects will consume `cpz-sim-runtime` as a normal Maven dependency.
 
+The coordinates below show the current working version, `0.1.0-SNAPSHOT`. That version is not
+published to Maven Central and cannot be resolved remotely: build and install each library
+locally, in the order foundation, runtime, datacenter, before a consumer can resolve it.
+
 ```xml
 <dependency>
-    <groupId>com.cpz.sim</groupId>
+    <groupId>io.github.cdpoloz</groupId>
     <artifactId>cpz-sim-runtime</artifactId>
-    <version>0.1.0-alpha.1</version>
+    <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -104,9 +108,9 @@ A Processing UI for the datacenter simulator would typically also depend on the 
 
 ```xml
 <dependency>
-    <groupId>com.cpz.sim</groupId>
+    <groupId>io.github.cdpoloz</groupId>
     <artifactId>cpz-sim-datacenter</artifactId>
-    <version>0.1.0-alpha.1</version>
+    <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -114,9 +118,9 @@ If the UI imports foundation classes directly, declare `cpz-sim-foundation` expl
 
 ```xml
 <dependency>
-    <groupId>com.cpz.sim.foundation</groupId>
+    <groupId>io.github.cdpoloz</groupId>
     <artifactId>cpz-sim-foundation</artifactId>
-    <version>0.1.0-alpha.1</version>
+    <version>0.1.0-SNAPSHOT</version>
 </dependency>
 ```
 
@@ -605,7 +609,7 @@ alpha.1
 
 ---
 
-## Non-goals for 0.1.0-alpha.1
+## Non-goals for 0.1.0-SNAPSHOT
 
 `cpz-sim-runtime` should not include:
 
